@@ -196,16 +196,21 @@ El orden del render (función `Home`, línea ~190):
 - Dos acciones: **Find your match** (ancla a paquetes, crema) y **Reserva por
   WhatsApp** (verde). Ambas de 52 px de alto.
 
-### 3 · This is Duo (`#nosotros`, líneas 569–672)
+### 3 · This is Duo (`#nosotros`, líneas 599–712)
 
 - Fondo crema con dos manchas salvia (una flotando) y lavado radial.
 - Columna izquierda: H2 **This is Duo**, dos párrafos de marca y la promesa.
-- Tres píldoras: Connection · Movement · Togetherness.
+- Cuatro píldoras, el concepto de marca del manual: Connection · Balance ·
+  Movement · Togetherness.
 - Columna derecha: foto principal en forma de blob + foto pequeña de dos alumnas
   superpuesta, con etiqueta terracota **besties only** girada 8°.
-- Debajo, **3 tarjetas de pilares** (Connection / Movement / Togetherness), cada una
-  con icono de línea dibujado en SVG a mano, título y texto. Entran escalonadas
-  (90 ms de retardo entre una y otra).
+- Debajo, **4 tarjetas de pilares** (los del manual de marca, pág. 5): BE KNOWN,
+  FEEL HELD, GET PUSHED y FIND YOUR PEOPLE, con su copy literal —titular en
+  inglés, cuerpo en español, etiqueta solo donde el manual la tiene (ATENCIÓN,
+  RETO, YOUR PILATES PEOPLE) y línea de marca solo donde la tiene (BE KNOWN,
+  FEEL HELD). Cada una con icono de línea dibujado en SVG a mano. 1 columna en
+  móvil, 2 en tablet, 4 en escritorio; entran escalonadas (90 ms de retardo entre
+  una y otra).
 
 ### 4 · Find your match (`#paquetes`, líneas 693–786)
 
