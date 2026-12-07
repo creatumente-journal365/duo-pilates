@@ -522,10 +522,21 @@ function Hero() {
 
 /* ────────────────────────────── 3. this is duo ────────────────────────────── */
 
-const PILLARS = [
+/* Los 4 pilares del manual de marca (pág. 5). El copy es literal: no se
+   parafrasea ni se traduce. `label` y `line` solo existen donde el manual los
+   tiene (FEEL HELD va sin etiqueta y GET PUSHED sin línea de marca). */
+const PILLARS: {
+  title: string;
+  label?: string;
+  line?: string;
+  text: string;
+  icon: ReactNode;
+}[] = [
   {
-    title: "Connection",
-    text: "Empezamos por conocerte: tu ritmo, tus necesidades y cómo te sientes cada día. Porque creemos que el movimiento se disfruta más cuando se adapta a ti.",
+    title: "BE KNOWN",
+    label: "ATENCIÓN",
+    line: "We know your name. And your springs.",
+    text: "Antes de conocer tu cuerpo, conocemos a la persona.",
     icon: (
       <>
         <circle cx="26" cy="30" r="10" />
@@ -537,8 +548,9 @@ const PILLARS = [
     ),
   },
   {
-    title: "Movement",
-    text: "Movimiento con intención: Clases de Pilates Reformer en grupos reducidos, con atención personalizada para desarrollar fuerza, movilidad, equilibrio y control, a tu propio ritmo.",
+    title: "FEEL HELD",
+    line: "WE'VE GOT YOU.",
+    text: "Puedes confiar en quien guía tu movimiento.",
     icon: (
       <>
         <circle cx="40" cy="22" r="11" />
@@ -550,8 +562,9 @@ const PILLARS = [
     ),
   },
   {
-    title: "Togetherness",
-    text: "Un espacio para moverte, conectar y compartir con personas que hacen match con tu energía. Aquí vienes a entrenar, pero también a sentirte parte de nuestra comunidad.",
+    title: "GET PUSHED",
+    label: "RETO",
+    text: "Te conocemos lo suficiente para saber cuándo puedes más.",
     icon: (
       <>
         <circle cx="22" cy="27" r="9" />
@@ -561,6 +574,23 @@ const PILLARS = [
         <circle cx="78" cy="27" r="9" />
         <path d="M78 39c9 2 13 10 12 20-1 8-3 12-3 18" />
         <path d="M12 80h76" />
+      </>
+    ),
+  },
+  {
+    title: "FIND YOUR PEOPLE",
+    label: "YOUR PILATES PEOPLE",
+    text: "Vienes por la clase. Te quedas por cómo se siente hacerla juntos.",
+    /* círculo de gente: tres personas alrededor del círculo del studio */
+    icon: (
+      <>
+        <circle cx="50" cy="20" r="8" />
+        <path d="M37 36c1-6 6-9 13-9s12 3 13 9" />
+        <circle cx="22" cy="68" r="8" />
+        <path d="M9 84c1-6 6-9 13-9s12 3 13 9" />
+        <circle cx="78" cy="68" r="8" />
+        <path d="M65 84c1-6 6-9 13-9s12 3 13 9" />
+        <circle cx="50" cy="54" r="11" />
       </>
     ),
   },
@@ -604,7 +634,7 @@ function ThisIsDuo() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-2">
-              {["Connection", "Movement", "Togetherness"].map((word) => (
+              {["Connection", "Balance", "Movement", "Togetherness"].map((word) => (
                 <span
                   key={word}
                   className="pill-shape border border-duo/15 bg-duo/[0.06] px-4 py-2 font-body text-xs font-semibold uppercase tracking-[0.16em] text-duo/90"
@@ -640,7 +670,7 @@ function ThisIsDuo() {
           </div>
         </div>
 
-        <ul className="relative mt-16 grid gap-5 sm:grid-cols-3 sm:gap-6">
+        <ul className="relative mt-16 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {PILLARS.map((pillar, index) => (
             <li
               key={pillar.title}
@@ -661,7 +691,19 @@ function ThisIsDuo() {
                   {pillar.icon}
                 </svg>
               </span>
-              <h3 className="font-display text-xl uppercase text-duo">{pillar.title}</h3>
+              {/* la etiqueta solo existe donde el manual la tiene; el alto se
+                  reserva igual para que los 4 titulares queden alineados */}
+              <span className="kicker min-h-[13px] text-[10px] leading-[13px] text-spicy">
+                {pillar.label}
+              </span>
+              <h3 className="font-display text-xl uppercase leading-[1.05] text-duo">
+                {pillar.title}
+              </h3>
+              {pillar.line ? (
+                <p className="font-body text-sm font-semibold italic leading-snug text-duo">
+                  {pillar.line}
+                </p>
+              ) : null}
               <p className="font-body text-sm leading-relaxed text-duo/90">{pillar.text}</p>
             </li>
           ))}
